@@ -5,7 +5,6 @@ import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
-import java.io.File;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
@@ -28,14 +27,7 @@ public class DesktopScheduleApp extends JFrame {
     private YearMonth displayedMonth = YearMonth.now();
 
     public DesktopScheduleApp() {
-        String appDir = System.getProperty("user.home") + File.separator + "ScaduleDesktop";
-        File folder = new File(appDir);
-        if (!folder.exists()) {
-            folder.mkdirs();
-        }
-
-        String dbPath = appDir + File.separator + "schedules";
-        this.service = new DesktopScheduleService(dbPath);
+        this.service = new DesktopScheduleService();
         this.service.initialize();
 
         setTitle("Scadule Desktop");

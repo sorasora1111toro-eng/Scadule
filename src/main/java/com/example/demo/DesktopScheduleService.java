@@ -11,13 +11,28 @@ import java.util.List;
 
 public class DesktopScheduleService {
     private final String dbUrl;
+    private final String username;
+    private final String password;
 
-    public DesktopScheduleService(String dbFilePath) {
-        this.dbUrl = "jdbc:h2:file:" + dbFilePath + ";AUTO_SERVER=TRUE";
+    public DesktopScheduleService() {
+        this(
+            System.getenv().getOrDefault(
+                "SCADULE_DB_URL",
+                "jdbc:mysql://localhost:3306/scadule?useSSL=false&serverTimezone=Asia/Tokyo"
+            ),
+            System.getenv().getOrDefault("SCADULE_DB_USERNAME", "scadule"),
+            System.getenv().getOrDefault("SCADULE_DB_PASSWORD", "")
+        );
+    }
+
+    DesktopScheduleService(String dbUrl, String username, String password) {
+        this.dbUrl = dbUrl;
+        this.username = username;
+        this.password = password;
     }
 
     public void initialize() {
-        try (Connection connection = DriverManager.getConnection(dbUrl, "sa", "")) {
+        try (Connection connection = DriverManager.getConnection(dbUrl, username, password)) {
             try (Statement statement = connection.createStatement()) {
                 statement.executeUpdate(
                     "CREATE TABLE IF NOT EXISTS schedules (" +
@@ -32,7 +47,7 @@ public class DesktopScheduleService {
     }
 
     public void saveSchedule(String title, String date) {
-        try (Connection connection = DriverManager.getConnection(dbUrl, "sa", "")) {
+        try (Connection connection = DriverManager.getConnection(dbUrl, username, password)) {
             String sql = "INSERT INTO schedules (title, date) VALUES (?, ?)";
             try (PreparedStatement statement = connection.prepareStatement(sql)) {
                 statement.setString(1, title);
@@ -46,7 +61,7 @@ public class DesktopScheduleService {
 
     public List<ScheduleItem> listSchedules() {
         List<ScheduleItem> result = new ArrayList<>();
-        try (Connection connection = DriverManager.getConnection(dbUrl, "sa", "")) {
+        try (Connection connection = DriverManager.getConnection(dbUrl, username, password)) {
             String sql = "SELECT id, title, date FROM schedules ORDER BY date, id";
             try (PreparedStatement statement = connection.prepareStatement(sql);
                  ResultSet rs = statement.executeQuery()) {

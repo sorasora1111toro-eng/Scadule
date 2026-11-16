@@ -13,7 +13,8 @@ class DemoApplicationTests {
     @Test
     void desktopScheduleServicePersistsData() throws Exception {
         Path tempDb = Files.createTempDirectory("scadule-desktop-test");
-        DesktopScheduleService service = new DesktopScheduleService(tempDb.resolve("schedules").toString());
+        String dbUrl = "jdbc:h2:file:" + tempDb.resolve("schedules").toString().replace('\\', '/');
+        DesktopScheduleService service = new DesktopScheduleService(dbUrl, "sa", "");
 
         service.initialize();
         service.saveSchedule("Team meeting", "2026-09-10");

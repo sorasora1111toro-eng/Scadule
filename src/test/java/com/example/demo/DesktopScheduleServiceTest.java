@@ -14,7 +14,8 @@ class DesktopScheduleServiceTest {
     @Test
     void saveAndListSchedules() throws Exception {
         Path dbDir = Files.createTempDirectory("desktop-schedule-test");
-        DesktopScheduleService service = new DesktopScheduleService(dbDir.resolve("desktop-schedule.db").toString());
+        String dbUrl = "jdbc:h2:file:" + dbDir.resolve("desktop-schedule").toString().replace('\\', '/');
+        DesktopScheduleService service = new DesktopScheduleService(dbUrl, "sa", "");
 
         service.initialize();
         service.saveSchedule("Meeting", "2026-09-10");
