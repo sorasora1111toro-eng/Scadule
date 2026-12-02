@@ -21,7 +21,7 @@ public class DesktopScheduleService {
                 "jdbc:mysql://localhost:3306/scadule?useSSL=false&serverTimezone=Asia/Tokyo"
             ),
             System.getenv().getOrDefault("SCADULE_DB_USERNAME", "scadule"),
-            System.getenv().getOrDefault("SCADULE_DB_PASSWORD", "")
+            System.getenv().getOrDefault("SCADULE_DB_PASSWORD", "hujimiyako")
         );
     }
 

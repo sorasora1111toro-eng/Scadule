@@ -4,227 +4,255 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>マイ スケジュールアプリ</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        :root {
-            --ink: #202b3c;
-            --muted: #748094;
-            --line: #e8edf3;
-            --accent: #5368d5;
-            --accent-dark: #4356bd;
-            --surface: #ffffff;
-        }
-        body {
-            font-family: "Yu Gothic", "Meiryo", sans-serif;
-            color: var(--ink);
-            background: #f5f7fb;
-            min-height: 100vh;
-            padding: 40px 20px;
-        }
-        .container {
-            max-width: 1180px;
-            margin: 0 auto;
-            background: var(--surface);
-            border: 1px solid #edf0f5;
-            border-radius: 20px;
-            padding: 36px;
-            box-shadow: 0 16px 48px rgba(32, 43, 60, 0.08);
-        }
-        h1 {
-            color: var(--ink);
-            margin-bottom: 26px;
-            font-size: clamp(25px, 4vw, 32px);
-            letter-spacing: 0.02em;
-        }
-        .form-section {
-            background: #f8f9fc;
-            border: 1px solid var(--line);
-            padding: 16px;
-            border-radius: 14px;
-            margin-bottom: 28px;
-        }
-        form {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-        input, button {
-            min-height: 44px;
-            padding: 10px 14px;
-            border: 1px solid #dce2eb;
-            border-radius: 9px;
-            font-size: 14px;
-            font-family: inherit;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-        }
-        input[type="text"], input[type="date"] {
-            flex: 1;
-            min-width: 180px;
-            background: var(--surface);
-        }
-        input:focus-visible, button:focus-visible, a:focus-visible {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(83, 104, 213, 0.16);
-        }
-        button[type="submit"] {
-            background: var(--accent);
-            color: white;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            min-width: 100px;
-        }
-        button[type="submit"]:hover {
-            background: var(--accent-dark);
-        }
-        .month-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-            gap: 12px;
-        }
-        .month-header h2 {
-            font-size: clamp(19px, 3vw, 25px);
-            color: var(--ink);
-            flex: 1;
-            text-align: center;
-        }
-        .month-nav {
-            display: flex;
-        }
-        .month-nav a {
-            text-decoration: none;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            padding: 9px 13px;
-            border-radius: 9px;
-            color: #465267;
-            font-size: 14px;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-        }
-        .month-nav a:hover {
-            background: #f2f4ff;
-            border-color: #cbd2f5;
-            color: var(--accent-dark);
-        }
-        .calendar-scroll {
-            overflow-x: auto;
-            border-radius: 12px;
-        }
-        table {
-            width: 100%;
-            min-width: 760px;
-            border-collapse: separate;
-            border-spacing: 4px;
-            background: transparent;
-        }
-        th, td {
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 10px;
-            text-align: left;
-            vertical-align: top;
-            height: 132px;
-        }
-        th {
-            background: #f5f6fa;
-            color: #626e80;
-            font-weight: 600;
-            text-align: center;
-            height: auto;
-            border-color: #eef0f5;
-            padding: 11px 8px;
-            letter-spacing: 0.04em;
-        }
-        th:first-child { color: #c65c68; }
-        th:last-child { color: #4e78bb; }
-        td { background: var(--surface); transition: background 0.2s ease, border-color 0.2s ease; }
-        td:hover { background: #fbfcff; border-color: #d8deef; }
-        .other-month {
-            background: #fafbfc;
-            color: #a7afbd;
-        }
-        .day-number {
-            font-weight: 600;
-            color: #3d485b;
-            margin-bottom: 8px;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 28px;
-            height: 28px;
-            border-radius: 8px;
-        }
-        td:first-child .day-number { color: #c65c68; }
-        td:last-child .day-number { color: #4e78bb; }
-        .schedules-list {
-            list-style: none;
-            max-height: 84px;
-            overflow-y: auto;
-        }
-        .schedule-item {
-            background: #eef0ff;
-            color: #414d91;
-            border: 1px solid #e4e7fc;
-            border-radius: 7px;
-            padding: 6px 7px;
-            margin-bottom: 4px;
-            font-size: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            word-break: break-word;
-            transition: background 0.2s ease, border-color 0.2s ease;
-        }
-        .schedule-item:hover { background: #e7eaff; border-color: #d8defa; }
-        .schedule-title {
-            flex: 1;
-            min-width: 0;
-        }
-        .delete-btn {
-            background: transparent;
-            color: #6d7691;
-            border: none;
-            border-radius: 4px;
-            padding: 3px 5px;
-            font-size: 10px;
-            cursor: pointer;
-            margin-left: 4px;
-            white-space: nowrap;
-            text-decoration: none;
-            transition: color 0.2s ease, background 0.2s ease;
-        }
-        .delete-btn:hover {
-            background: #fff0f1;
-            color: #bd4655;
-        }
-        .other-month .day-number {
-            color: #a7afbd;
-        }
-        @media (max-width: 600px) {
-            body { padding: 16px 10px; }
-            .container { padding: 22px 14px; border-radius: 15px; }
-            h1 { margin-bottom: 20px; }
-            .form-section { padding: 12px; margin-bottom: 22px; }
-            input[type="text"], input[type="date"] { flex-basis: 100%; }
-            button[type="submit"] { width: 100%; }
-            .month-header { gap: 6px; }
-            .month-nav a { padding: 8px 9px; font-size: 12px; }
-            table { border-spacing: 3px; }
-            th, td { padding: 8px; }
-            td { height: 124px; }
-        }
-    </style>
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    :root {
+        --ink: #1e293b;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --accent: #4f46e5;
+        --accent-sub: #06b6d4;
+        --surface: #ffffff;
+    }
+    body {
+        font-family: "Yu Gothic", "Meiryo", sans-serif;
+        color: var(--ink);
+        /* 背景を爽やかなグラデーションに変更 */
+        background: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 50%, #fae8ff 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+    .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid #ffffff;
+        border-radius: 24px;
+        padding: 36px;
+        box-shadow: 0 20px 50px rgba(79, 70, 229, 0.12);
+    }
+    h1 {
+        /* タイトルをグラデーション文字に */
+        background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 24px;
+        font-size: clamp(26px, 4vw, 34px);
+        font-weight: 800;
+        letter-spacing: 0.03em;
+    }
+    .form-section {
+        /* フォームエリアに淡いブルーの背景 */
+        background: linear-gradient(to right, #eef2ff, #f0f9ff);
+        border: 1px solid #c7d2fe;
+        padding: 18px;
+        border-radius: 16px;
+        margin-bottom: 28px;
+    }
+    form {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    input, button {
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: all 0.2s ease;
+    }
+    input[type="text"], input[type="date"] {
+        flex: 1;
+        min-width: 180px;
+        background: var(--surface);
+    }
+    input:focus-visible, button:focus-visible, a:focus-visible {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+    button[type="submit"] {
+        /* 追加ボタンを鮮やかなグラデーションに */
+        background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+        color: white;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+        min-width: 110px;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    button[type="submit"]:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+    }
+    .month-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        gap: 12px;
+    }
+    .month-header h2 {
+        font-size: clamp(20px, 3vw, 26px);
+        color: #1e1b4b;
+        flex: 1;
+        text-align: center;
+        font-weight: 700;
+    }
+    .month-nav a {
+        text-decoration: none;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        padding: 9px 15px;
+        border-radius: 10px;
+        color: #4338ca;
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+    }
+    .month-nav a:hover {
+        background: #4f46e5;
+        border-color: #4f46e5;
+        color: #ffffff;
+    }
+    .calendar-scroll {
+        overflow-x: auto;
+        border-radius: 14px;
+    }
+    table {
+        width: 100%;
+        min-width: 760px;
+        border-collapse: separate;
+        border-spacing: 6px;
+    }
+    th, td {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px;
+        text-align: left;
+        vertical-align: top;
+        height: 132px;
+    }
+    th {
+        /* 曜日ヘッダーに色をつける */
+        background: #e0e7ff;
+        color: #3730a3;
+        font-weight: 700;
+        text-align: center;
+        height: auto;
+        border: none;
+        padding: 12px 8px;
+    }
+    th:first-child {
+        background: #ffe4e6;
+        color: #be123c;
+    }
+    th:last-child {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+    td {
+        background: var(--surface);
+        transition: all 0.2s ease;
+    }
+    /* 日曜と土曜のセルに淡い背景色をつける */
+    td:first-child {
+        background: #fff8f8;
+        border-color: #fecdd3;
+    }
+    td:last-child {
+        background: #f5f9ff;
+        border-color: #bfdbfe;
+    }
+    td:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+        border-color: #818cf8;
+    }
+    .other-month {
+        background: #f8fafc !important;
+        border-color: #f1f5f9 !important;
+        opacity: 0.65;
+    }
+    .day-number {
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 8px;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 28px;
+        border-radius: 50%;
+    }
+    td:first-child .day-number {
+        background: #ffe4e6;
+        color: #be123c;
+    }
+    td:last-child .day-number {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+    .schedules-list {
+        list-style: none;
+        max-height: 84px;
+        overflow-y: auto;
+    }
+    .schedule-item {
+        /* 予定バッジをアクセントライン付きの鮮やかなデザインに */
+        background: linear-gradient(to right, #eef2ff, #e0e7ff);
+        color: #312e81;
+        border-left: 4px solid #4f46e5;
+        border-radius: 6px;
+        padding: 6px 8px;
+        margin-bottom: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        word-break: break-word;
+    }
+    .schedule-item:hover {
+        background: #c7d2fe;
+    }
+    .schedule-title {
+        flex: 1;
+        min-width: 0;
+    }
+    .delete-btn {
+        background: rgba(255, 255, 255, 0.7);
+        color: #e11d48;
+        border: none;
+        border-radius: 4px;
+        padding: 2px 6px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-left: 4px;
+        text-decoration: none;
+    }
+    .delete-btn:hover {
+        background: #e11d48;
+        color: #ffffff;
+    }
+    @media (max-width: 600px) {
+        body { padding: 16px 10px; }
+        .container { padding: 20px 14px; border-radius: 16px; }
+        input[type="text"], input[type="date"], button[type="submit"] { width: 100%; }
+        td { height: 120px; }
+    }
+</style> 
 </head>
 <body>
     <div class="container">
